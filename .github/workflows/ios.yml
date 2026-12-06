@@ -1,0 +1,55 @@
+# Builds unsigned .ipa files; Sideloadly signs them with a free Apple ID on Windows.
+# Debug = dev client (loads JS from Metro on your PC). Release = JS bundled, for the car.
+name: ios-unsigned
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+jobs:
+  build:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Build (no signing)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          WS=$(ls -d *.xcworkspace | head -1)
+          SCHEME="${WS%.xcworkspace}"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" \
+            -configuration ${{ matrix.configuration }} \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tail -50
+
+      - name: Package .ipa
+        run: |
+          APP=$(ls -d ios/build/Build/Products/${{ matrix.configuration }}-iphoneos/*.app | head -1)
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/
+          (cd out && zip -qry car-dash-${{ matrix.configuration }}.ipa Payload)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-dash-${{ matrix.configuration }}
+          path: out/car-dash-${{ matrix.configuration }}.ipa
+          retention-days: 14

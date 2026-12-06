@@ -41,7 +41,8 @@ jobs:
             -sdk iphoneos -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            | tail -50
+            > xcodebuild.log 2>&1 || { grep -E "error:|Undefined symbols|referenced from|^  \"" xcodebuild.log | head -80; exit 1; }
+          tail -20 xcodebuild.log
 
       - name: Package .ipa
         run: |

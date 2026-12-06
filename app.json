@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CarPlay",
+    "name": "cardash",
     "slug": "car-dash",
     "version": "1.0.0",
     "orientation": "landscape",
@@ -19,7 +19,8 @@
           "location",
           "audio"
         ],
-        "NSMotionUsageDescription": "Improves navigation accuracy."
+        "NSMotionUsageDescription": "Improves navigation accuracy.",
+        "CFBundleDisplayName": "CarPlay"
       }
     },
     "plugins": [

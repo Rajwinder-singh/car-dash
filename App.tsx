@@ -9,10 +9,9 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 const C = {
   frame: ['#cfc8c1', '#e9e5e1'] as const,
   card: ['#f8f7f5', '#e7e4e1'] as const,
-  map: '#bcd7ea',
+  map: '#242f3e',
   text: '#111',
   sub: '#6e6e73',
-  accent: '#fa2d48',
 };
 
 function Card({ style, children }: { style?: StyleProp<ViewStyle>; children: ReactNode }) {
@@ -45,7 +44,11 @@ function NowPlayingCard() {
   return (
     <Card style={styles.music}>
       <View style={styles.art}>
-        <Ionicons name="musical-notes" size={64} color={C.accent} />
+        <View style={styles.ytm} accessibilityLabel="YouTube Music">
+          <View style={styles.ytmRing}>
+            <Ionicons name="play" size={30} color="#fff" style={{ marginLeft: 4 }} />
+          </View>
+        </View>
       </View>
       <Text style={styles.title} numberOfLines={1}>Not playing</Text>
       <Text style={styles.artist} numberOfLines={1}>YouTube Music</Text>
@@ -74,7 +77,7 @@ function Dashboard() {
         <NowPlayingCard />
       </View>
       <View style={styles.map}>
-        <Text style={styles.artist}>Map</Text>
+        <Text style={[styles.artist, { color: '#9aa4b1' }]}>Map</Text>
       </View>
     </LinearGradient>
   );
@@ -107,6 +110,8 @@ const styles = StyleSheet.create({
     width: 140, height: 140, borderRadius: 30, marginBottom: 8, backgroundColor: '#fff',
     alignItems: 'center', justifyContent: 'center',
   },
+  ytm: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#ff0000', alignItems: 'center', justifyContent: 'center' },
+  ytmRing: { width: 60, height: 60, borderRadius: 30, borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   title: { fontSize: 22, fontWeight: '600', color: C.text },
   artist: { fontSize: 17, color: C.sub },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 36, marginTop: 12 },

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { NavigationProvider } from '@googlemaps/react-native-navigation-sdk';
 import { StatusBar } from 'expo-status-bar';
 import { BlurView } from 'expo-blur';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -6,6 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ReactNode, useEffect, useState } from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { NavPane } from './NavPane';
 
 const C = {
   wallpaper: ['#f4d6c9', '#efe4ea', '#dcdcef'] as const,
@@ -81,7 +83,7 @@ function Dashboard() {
         <NowPlayingCard />
       </View>
       <View style={styles.map}>
-        <Text style={[styles.artist, { color: '#9aa4b1' }]}>Map</Text>
+        <NavPane />
       </View>
     </LinearGradient>
   );
@@ -90,7 +92,9 @@ function Dashboard() {
 export default function App() {
   return (
     <SafeAreaProvider>
-      <Dashboard />
+      <NavigationProvider termsAndConditionsDialogOptions={{ title: 'Navigation terms', companyName: 'car-dash', showOnlyDisclaimer: false }}>
+        <Dashboard />
+      </NavigationProvider>
     </SafeAreaProvider>
   );
 }
@@ -101,7 +105,7 @@ const RADIUS = 28;
 const styles = StyleSheet.create({
   root: { flex: 1, flexDirection: 'row', paddingHorizontal: GAP, gap: GAP },
   side: { flex: 3, gap: GAP },
-  map: { flex: 7, borderRadius: RADIUS, overflow: 'hidden', backgroundColor: C.map, alignItems: 'center', justifyContent: 'center' },
+  map: { flex: 7, borderRadius: RADIUS, overflow: 'hidden', backgroundColor: C.map },
   card: {
     borderRadius: RADIUS, padding: 20, alignItems: 'center', justifyContent: 'center',
     overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)',

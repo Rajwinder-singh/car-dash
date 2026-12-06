@@ -27,6 +27,8 @@ jobs:
 
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --clean
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
 
       - name: Build (no signing)
         working-directory: ios

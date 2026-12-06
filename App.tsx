@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { BlurView } from 'expo-blur';
 import { useKeepAwake } from 'expo-keep-awake';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ReactNode, useEffect, useState } from 'react';
@@ -7,8 +8,8 @@ import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-n
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const C = {
-  frame: ['#cfc8c1', '#e9e5e1'] as const,
-  card: ['#f8f7f5', '#e7e4e1'] as const,
+  wallpaper: ['#f4d6c9', '#efe4ea', '#dcdcef'] as const,
+  sheen: ['rgba(255,255,255,0.55)', 'rgba(255,255,255,0.15)'] as const,
   map: '#242f3e',
   text: '#111',
   sub: '#6e6e73',
@@ -16,9 +17,10 @@ const C = {
 
 function Card({ style, children }: { style?: StyleProp<ViewStyle>; children: ReactNode }) {
   return (
-    <LinearGradient colors={C.card} style={[styles.card, style]}>
+    <BlurView intensity={60} tint="light" style={[styles.card, style]}>
+      <LinearGradient colors={C.sheen} style={StyleSheet.absoluteFill} />
       {children}
-    </LinearGradient>
+    </BlurView>
   );
 }
 
@@ -66,12 +68,14 @@ function Dashboard() {
   const insets = useSafeAreaInsets();
   return (
     <LinearGradient
-      colors={C.frame}
+      colors={C.wallpaper}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={[styles.root, { paddingTop: insets.top + GAP, paddingBottom: insets.bottom + GAP }]}
     >
       <StatusBar style="dark" />
+      <View style={[styles.blob, { top: -80, left: -60, backgroundColor: '#f7b9a4' }]} />
+      <View style={[styles.blob, { bottom: -120, left: 120, backgroundColor: '#c9c3f0' }]} />
       <View style={styles.side}>
         <ClockCard />
         <NowPlayingCard />
@@ -100,8 +104,7 @@ const styles = StyleSheet.create({
   map: { flex: 7, borderRadius: RADIUS, overflow: 'hidden', backgroundColor: C.map, alignItems: 'center', justifyContent: 'center' },
   card: {
     borderRadius: RADIUS, padding: 20, alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.7)',
-    shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)',
   },
   time: { fontSize: 64, fontWeight: '600', color: C.text, fontVariant: ['tabular-nums'] },
   date: { fontSize: 18, color: C.sub },
@@ -112,6 +115,7 @@ const styles = StyleSheet.create({
   },
   ytm: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#ff0000', alignItems: 'center', justifyContent: 'center' },
   ytmRing: { width: 60, height: 60, borderRadius: 30, borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
+  blob: { position: 'absolute', width: 360, height: 360, borderRadius: 180, opacity: 0.7 },
   title: { fontSize: 22, fontWeight: '600', color: C.text },
   artist: { fontSize: 17, color: C.sub },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 36, marginTop: 12 },
